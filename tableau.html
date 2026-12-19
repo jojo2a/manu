@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le tableau de bord</title>
+<style>
+  :root{--bg:#0a0e1a;--card:#131a2c;--line:#1e2740;--txt:#e9eefb;--dim:#8b97b8;--acc:#5ec8f5;--gold:#f0c46a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:20px 16px 60px}
+  h1{font-size:26px;margin:0 0 2px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:13px;margin:0 0 22px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin:30px 0 4px;font-weight:700}
+  .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+  a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 9px;text-decoration:none;color:inherit}
+  a.card b{display:block;font-size:16px;margin-bottom:2px}
+  a.card small{display:block;color:var(--dim);font-size:13px}
+  .badge{display:inline-block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px;margin-left:7px;vertical-align:middle;background:#1b3a2e;color:#7fe0a8}
+  .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);font-size:13px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .grid a{margin:0}
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0 0;font-size:14px}
+  .rule b{color:var(--gold)}
+</style>
+</head>
+<body>
+<h1>Le tableau de bord</h1>
+<p class="sub">Tout ce qui a été construit, classé. Mise à jour 19 décembre 2026.</p>
+
+<h2>Les 3 chiffres de la journée</h2>
+<div class="rule">
+  <b>15 à 20 appels</b> pour un artisan. <b>1:3</b> en revente (acheter à 30 % du prix de revente). <b>85 %</b> : le taux de retour des paris, sur lequel tu n'as aucune prise.<br>
+  <span style="color:var(--dim)">Le business, tu contrôles le taux. Les paris, non. C'est toute la différence.</span>
+</div>
+
+<h2>Argent et business</h2>
+<p class="hint">Les plans, les chiffres, le kit de vente.</p>
+<a class="card" href="pdfs/plan-business-2027.pdf"><b>Le plan business, 30 jours<span class="badge">nouveau</span></b><small>Tous les business, leur verdict, le plan semaine par semaine.</small></a>
+<a class="card" href="pdfs/plan-beton.pdf"><b>Le plan béton</b><small>Business 1h/jour, journée type, habitudes, journal de rêve.</small></a>
+<a class="card" href="pdfs/dossier-business.pdf"><b>Le dossier complet</b><small>Toutes les idées, tous les chiffres.</small></a>
+<a class="card" href="pdfs/kit-vente.pdf"><b>Kit de vente artisans</b><small>Message, pitch, objections.</small></a>
+
+<h2>Sport et corps</h2>
+<p class="hint">Genou : deux semaines sans course, pecs/triceps/épaules un jour, dos/biceps le lendemain.</p>
+<div class="grid">
+  <a class="card" href="pdfs/semaine-sport.pdf"><b>Semaine sport</b><small>Course + muscu</small></a>
+  <a class="card" href="pdfs/semaine-detaillee.pdf"><b>Semaine détaillée</b><small>Séries et reps</small></a>
+  <a class="card" href="pdfs/programme-complet.pdf"><b>Programme complet</b><small>Le PDF maître</small></a>
+  <a class="card" href="pdfs/seances-jambes.pdf"><b>Séances jambes</b><small>Tout réuni</small></a>
+</div>
+<a class="card" href="pdfs/winter-arc.pdf"><b>Winter Arc</b><small>Phases 1 et 2, tests du 1er mars, alimentation.</small></a>
+<a class="card" href="pdfs/tendons.pdf"><b>Ligaments et tendons</b><small>Genou, cheville, excentriques.</small></a>
+<a class="card" href="pdfs/mobilite-posture.pdf"><b>Mobilité et posture, 10 min</b><small>Tous les jours.</small></a>
+<a class="card" href="pdfs/plan-1-mois-carnet.pdf"><b>Plan 1 mois, carnet</b><small>26 jours, une page par séance.</small></a>
+<a class="card" href="pdfs/cou.pdf"><b>Séance cou</b><small>Isométriques et progression.</small></a>
+<a class="card" href="pdfs/omoplates.pdf"><b>Omoplates, 5 min</b><small>Tous les jours au mur.</small></a>
+
+<h2>Organisation et mental</h2>
+<a class="card" href="pdfs/habitudes.pdf"><b>16 habitudes déclenchées</b><small>Quand je vois ça, je fais ça.</small></a>
+<a class="card" href="pdfs/journal-30-jours.pdf"><b>Journal, 30 jours</b><small>Une page par jour.</small></a>
+<a class="card" href="pdfs/meditation.pdf"><b>Méditation et présence</b><small>3 min pour repartir, 10 min le soir.</small></a>
+<a class="card" href="pdfs/438-choses.pdf"><b>438 choses à faire</b><small>10 catégories.</small></a>
+<a class="card" href="liste-chinoise.html"><b>La liste chinoise</b><small>39 items, cases à cocher.</small></a>
+
+<h2>Code de la route</h2>
+<a class="card" href="https://jojo2a.github.io/code-permis/"><b>L'appli d'entraînement</b><small>62 questions, examen blanc, panneaux.</small></a>
+<a class="card" href="pdfs/plan-code.pdf"><b>Plan 9 jours</b><small>Thèmes et liens de cours.</small></a>
+
+<h2>Apparence</h2>
+<a class="card" href="pdfs/glow-up.pdf"><b>Glow up, 30 jours</b><small>Peau, cheveux, cernes, coupe.</small></a>
+
+<h2>Paris sportifs</h2>
+<a class="card" href="pdfs/rapport-paris.pdf"><b>Le rapport de recherche</b><small>Marge, TRJ 85 %, CLV, variance, ce qui gagne vraiment.</small></a>
+
+<h2>À côté</h2>
+<div class="grid">
+  <a class="card" href="https://jojo2a.github.io/suivi-muscu/"><b>Suivi muscu</b><small>Poids, séances</small></a>
+  <a class="card" href="https://jojo2a.github.io/musique/"><b>Musique</b><small>Playlists</small></a>
+  <a class="card" href="https://jojo2a.github.io/harpon/"><b>Harpon</b><small>Le jeu</small></a>
+  <a class="card" href="pdfs/groupes-musique.pdf"><b>28 groupes</b><small>Pays et styles</small></a>
+</div>
+
+<h2>Vinted</h2>
+<a class="card" href="pdfs/plan-vinted.pdf"><b>Le plan Vinted</b><small>Frais, envoi sans imprimante, niches, sourcing, annonce. Arrive dimanche 6h.</small></a>
+
+</body>
+</html>
