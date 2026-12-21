@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOUT — ce que je sais de toi</title>
+<style>
+  :root{--bg:#0a0e1a;--card:#131a2c;--line:#1e2740;--txt:#e9eefb;--dim:#8b97b8;--acc:#5ec8f5;--gold:#f0c46a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:20px 16px 70px}
+  h1{font-size:27px;margin:0 0 3px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:13px;margin:0 0 24px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--acc);margin:32px 0 6px;font-weight:700}
+  .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+  p{margin:0 0 10px}
+  ul{margin:0 0 12px;padding-left:20px}
+  li{margin-bottom:6px}
+  a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:0 0 9px;text-decoration:none;color:inherit}
+  a.card b{display:block;font-size:16px;margin-bottom:2px}
+  a.card small{display:block;color:var(--dim);font-size:13px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin:0 0 11px}
+  .box b{color:var(--gold)}
+  .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .grid a{margin:0}
+  .footer{color:var(--dim);font-size:13px;margin-top:34px;line-height:1.7}
+</style>
+</head>
+<body>
+<h1>TOUT</h1>
+<p class="sub">Ce que je sais de toi, où on en est, ce qui reste à faire. Arrêté au 21 décembre 2026.</p>
+
+<h2>Qui tu es, en chiffres</h2>
+<div class="box">
+  <b>Emmanuel Santoni</b>, 18 ans, Ajaccio. 1,85 m, 73,5 kg. Année sabbatique. Objectif affiché : 1 000 € avant 2027. Permis visé en janvier, code le 15 au plus tard.
+</div>
+<ul>
+  <li><b>Rythme</b> : lever 6h15 (7h30 le week-end), coucher 22h30, sieste 90 min max.</li>
+  <li><b>Sport</b> : prise de masse lente (2 850 à 3 000 kcal, 150 g de protéines), 5 à 6 kg de muscle visés, semi-marathon au printemps, 5 km sous 25 min.</li>
+  <li><b>Genou</b> : chute, douleur — deux semaines sans course, puis reprise progressive. Rien sur les jambes pendant ce temps : pecs/triceps/épaules un jour, dos/biceps le lendemain, un repos par semaine.</li>
+  <li><b>Code</b> : appli d'entraînement prête, 62 questions, examen blanc 40, panneaux illustrés.</li>
+  <li><b>Apparence</b> : coupe validée (crop texturé à mèche), soins peau 3 produits, cernes = creux, pas de crème qui remplisse.</li>
+  <li><b>Argent</b> : pas encore de Stripe, pas encore de micro-entreprise, 0 artisan appelé, 0 client.</li>
+</ul>
+
+<h2>Le sport, la où on en est</h2>
+<a class="card" href="pdfs/semaine-sport.pdf"><b>Semaine sport</b><small>Course + muscu, jour par jour.</small></a>
+<a class="card" href="pdfs/semaine-detaillee.pdf"><b>Semaine détaillée</b><small>Chaque exercice, séries et répétitions.</small></a>
+<a class="card" href="pdfs/programme-complet.pdf"><b>Programme complet</b><small>Le PDF maître.</small></a>
+<a class="card" href="pdfs/seances-jambes.pdf"><b>Toutes les séances jambes</b><small>Réunies en un seul fichier.</small></a>
+<a class="card" href="pdfs/winter-arc.pdf"><b>Winter Arc</b><small>Phases 1 et 2, tests du 1er mars, alimentation.</small></a>
+<a class="card" href="pdfs/tendons.pdf"><b>Ligaments et tendons</b><small>Genou, cheville, excentriques.</small></a>
+<a class="card" href="pdfs/mobilite-posture.pdf"><b>Mobilité et posture, 10 min</b><small>Tous les jours, sans matériel.</small></a>
+<a class="card" href="pdfs/omoplates.pdf"><b>Omoplates, 5 min</b><small>Tous les jours au mur.</small></a>
+<a class="card" href="pdfs/cou.pdf"><b>Séance cou</b><small>Isométriques et progression.</small></a>
+<a class="card" href="pdfs/lundi-course-genou.pdf"><b>Lundi course + genou</b><small>Foulée, renforcement, tests.</small></a>
+<a class="card" href="pdfs/plan-1-mois-carnet.pdf"><b>Plan 1 mois, carnet</b><small>26 jours, une page par séance.</small></a>
+
+<h2>Mental, habitudes, organisation</h2>
+<a class="card" href="pdfs/plan-beton.pdf"><b>Le plan béton</b><small>Journée type 6h15–22h30, 16 habitudes, journal de rêve.</small></a>
+<a class="card" href="pdfs/habitudes.pdf"><b>16 habitudes déclenchées</b><small>Quand je vois ça, je fais ça.</small></a>
+<a class="card" href="pdfs/meditation.pdf"><b>Méditation et présence</b><small>3 min pour repartir, 10 min le soir.</small></a>
+<a class="card" href="pdfs/journal-30-jours.pdf"><b>Journal, 30 jours</b><small>Une page par jour, trois lignes le soir.</small></a>
+<a class="card" href="pdfs/438-choses.pdf"><b>438 choses à faire</b><small>10 catégories.</small></a>
+<a class="card" href="liste-chinoise.html"><b>La liste chinoise</b><small>39 items, cases à cocher.</small></a>
+
+<h2>Glow up</h2>
+<a class="card" href="pdfs/glow-up.pdf"><b>Glow up, 30 jours</b><small>Peau, cheveux, cernes, coupe.</small></a>
+
+<h2>Argent et business</h2>
+<a class="card" href="pdfs/plan-business-2027.pdf"><b>Le plan business, 30 jours</b><small>Tous les business classés et le calendrier.</small></a>
+<a class="card" href="pdfs/dossier-business.pdf"><b>Le dossier complet</b><small>Toutes les idées, tous les chiffres.</small></a>
+<a class="card" href="pdfs/kit-vente.pdf"><b>Kit de vente artisans</b><small>Message, pitch, objections.</small></a>
+<a class="card" href="pdfs/plan-vinted.pdf"><b>Le plan Vinted</b><small>Frais, envoi sans imprimante, niches, sourcing.</small></a>
+<a class="card" href="trading.html"><b>Trading et fisc 2026</b><small>Simulateurs gratuits, 31,4 %, pièges du fisc.</small></a>
+
+<h2>Paris sportifs</h2>
+<a class="card" href="pdfs/rapport-paris.pdf"><b>Le rapport de recherche</b><small>Marge, TRJ 85 %, CLV, variance, ce qui gagne vraiment.</small></a>
+<div class="box">
+  <b>Les chiffres de tes simulations</b> : 31 € misés sur les trois premiers soirs, +3,32 €. Le combiné du 20/12 a perdu 50 € (Genoa). Cagnotte actuelle : 14,75 €.
+</div>
+
+<h2>Code de la route</h2>
+<a class="card" href="https://jojo2a.github.io/code-permis/"><b>L'appli d'entraînement</b><small>62 questions, examen blanc 40, panneaux illustrés.</small></a>
+<a class="card" href="pdfs/plan-code.pdf"><b>Plan 9 jours</b><small>Thèmes, règles, liens de cours.</small></a>
+
+<h2>À côté</h2>
+<div class="grid">
+  <a class="card" href="https://jojo2a.github.io/suivi-muscu/"><b>Suivi muscu</b><small>Poids, séances</small></a>
+  <a class="card" href="https://jojo2a.github.io/musique/"><b>Musique</b><small>Playlists</small></a>
+  <a class="card" href="https://jojo2a.github.io/harpon/"><b>Harpon</b><small>Le jeu</small></a>
+  <a class="card" href="pdfs/groupes-musique.pdf"><b>28 groupes</b><small>Pays et styles</small></a>
+</div>
+
+<h2>Le plan pour demain</h2>
+<div class="box">
+  <b>Une seule chose avant midi</b> : le compte Stripe (30 min), puis la micro-entreprise sur autoentrepreneur.urssaf.fr (30 min). Les deux se font en ligne, sans sortir.<br>
+  <b>L'après-midi</b> : 10 annonces Vinted avec des objets déjà chez toi. Photos à la lumière du jour, prix à 30 % de la valeur de revente minimum.<br>
+  <b>Le soir</b> : trois appels d'artisans. Le texte est dans le kit de vente, la démo est en ligne.<br>
+  <b>Objectif mercredi soir</b> : 3 appels, 1 démo envoyée, 10 annonces en ligne.
+</div>
+
+<p class="footer">Le tableau de bord : <a href="https://jojo2a.github.io/manu/tableau.html" style="color:#5ec8f5">tableau.html</a><br>
+Tous les liens : <a href="https://jojo2a.github.io/manu/liens.html" style="color:#5ec8f5">liens.html</a></p>
+</body>
+</html>
