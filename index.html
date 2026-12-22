@@ -3,140 +3,372 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manu — le hub</title>
+<title>Emmanuel — le tableau</title>
 <style>
-  :root{--bg:#0b0e13;--card:#151a22;--line:#242b36;--txt:#eaeef5;--dim:#8d99ab;--acc:#22c55e;--acc2:#38bdf8;--warn:#f59e0b}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,Segoe UI,Roboto,sans-serif;padding:16px 14px 60px;max-width:720px;margin:auto}
-  h1{font-size:22px;margin:0 0 2px;letter-spacing:-.02em}
-  .sub{color:var(--dim);font-size:12.5px;margin-bottom:18px}
-  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:22px 0 8px;font-weight:700}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
-  a.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px;text-decoration:none;color:var(--txt);border-bottom:1px solid var(--line)}
-  .card a.item:last-child{border-bottom:0}
-  a.item:active{background:#1b222c}
-  .item b{font-size:14px;font-weight:600;display:block}
-  .item small{color:var(--dim);font-size:11.5px}
-  .tag{font-size:10px;color:#08170e;background:var(--acc);padding:3px 7px;border-radius:20px;font-weight:800;white-space:nowrap}
-  .tag.b{background:var(--acc2)}
-  .tag.w{background:var(--warn)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--txt)}
-  .app b{display:block;font-size:14px;margin-bottom:3px}
-  .app small{color:var(--dim);font-size:11px}
-  ul{margin:6px 0 0;padding-left:20px;color:#cfd6e2;font-size:13px;line-height:1.65}
-  .check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-  .check:last-child{border:0}
-  .check input{width:20px;height:20px;accent-color:#22c55e;flex:0 0 auto;margin-top:1px}
-  .check.done span{text-decoration:line-through;color:var(--dim)}
-  .foot{color:#5f6b7d;font-size:11px;text-align:center;margin-top:26px;line-height:1.6}
+  :root{
+    --bg:#080b14; --card:#111828; --card2:#0d1422; --line:#1c2438;
+    --txt:#e9eefb; --dim:#8794b5; --acc:#5ec8f5; --gold:#f0c46a; --green:#7fe0a8; --red:#ff8b8b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 700px at 50% -10%, #16203a 0%, var(--bg) 55%);
+    color:var(--txt);
+    font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:22px 15px 70px; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+
+  .name{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:0;text-align:center}
+  .who{text-align:center;color:var(--dim);font-size:13px;margin:4px 0 20px}
+
+  .hub{background:linear-gradient(160deg,#162442,#0e1526);border:1px solid #26324f;border-radius:22px;padding:22px 18px;text-align:center;margin-bottom:18px}
+  .hub .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
+  .hub .goal{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;color:var(--gold)}
+  .hub .sub{color:var(--dim);font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
+  .chip{background:#0b1220;border:1px solid #22304e;border-radius:99px;padding:6px 11px;font-size:12px;color:#cfe0ff}
+  .chip b{color:var(--gold)}
+
+  details.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 11px;overflow:hidden}
+  details.cat > summary{
+    cursor:pointer;list-style:none;padding:16px 18px;font-size:18px;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  details.cat > summary::-webkit-details-marker{display:none}
+  details.cat > summary .ico{font-size:20px;width:26px;text-align:center}
+  details.cat > summary .arw{margin-left:auto;color:var(--dim);font-size:13px;transition:transform .2s}
+  details.cat[open] > summary .arw{transform:rotate(90deg)}
+  details.cat > summary small{display:block;font-weight:400;font-size:12px;color:var(--dim);margin-top:2px}
+  .body{padding:0 14px 14px}
+
+  details.sub{background:var(--card2);border:1px solid var(--line);border-radius:13px;margin:0 0 8px;overflow:hidden}
+  details.sub > summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:650;font-size:14px;color:#d7e4ff}
+  details.sub > summary::-webkit-details-marker{display:none}
+  details.sub > summary::before{content:"▸ ";color:var(--acc)}
+  details.sub[open] > summary::before{content:"▾ "}
+  .in{padding:0 14px 14px;font-size:14px}
+
+  a.l{display:block;background:#0c1322;border:1px solid #1e2940;border-radius:11px;padding:11px 13px;margin:0 0 7px;text-decoration:none;color:inherit}
+  a.l b{display:block;font-size:14px}
+  a.l small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+  a.inl{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(94,200,245,.35)}
+
+  ul{margin:6px 0 8px;padding-left:19px}
+  li{margin:0 0 5px}
+  p{margin:0 0 9px}
+  .k{color:var(--gold)}
+  .ok{color:var(--green)}
+  .no{color:var(--red)}
+  .dim{color:var(--dim);font-size:12.5px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
+  td,th{padding:7px 6px;border-bottom:1px solid #1b2437;text-align:left}
+  th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold)}
+
+  .plan{background:#0c1322;border:1px solid #1e2940;border-radius:13px;padding:13px 15px;margin:0 0 9px}
+  .plan b{color:var(--gold)}
+  .foot{text-align:center;color:var(--dim);font-size:12px;margin-top:26px;line-height:1.9}
 </style>
 </head>
 <body>
-<h1>Tout, au même endroit</h1>
-<div class="sub">Tes documents, tes applis, ce qu'il faut éviter, et les mini-objectifs.</div>
+<div class="wrap">
 
-<h2>Les applis</h2>
-<div class="grid">
-  <a class="app" href="liste-chinoise.html"><b>La liste chinoise</b><small>le but au centre, tout autour</small></a>
-  <a class="app" href="https://jojo2a.github.io/code-permis/"><b>Code de la route</b><small>62 questions + panneaux illustrés</small></a>
-  <a class="app" href="https://jojo2a.github.io/suivi-muscu/"><b>Suivi muscu</b><small>poids, séances, calories</small></a>
-  <a class="app" href="https://jojo2a.github.io/musique/"><b>Musique</b><small>48 groupes rock et corses</small></a>
-  <a class="app" href="https://jojo2a.github.io/harpon/"><b>Harpon Run</b><small>le jeu de plateforme</small></a>
+  <h1 class="name">Emmanuel</h1>
+  <p class="who">Ajaccio · 18 ans · 1,85 m · 73,5 kg</p>
+
+  <div class="hub">
+    <div class="lbl">Objectif</div>
+    <div class="goal">1 000 € avant 2027</div>
+    <div class="sub">Un seul client artisan suffit : 600 € le site, 40 € par mois.</div>
+    <div class="chips">
+      <span class="chip"><b>5-6</b> kg de muscle</span>
+      <span class="chip"><b>10 km</b> sous 57 min</span>
+      <span class="chip"><b>15</b> tractions</span>
+      <span class="chip"><b>500 €</b>/mois récurrent</span>
+      <span class="chip"><b>Semi</b> au printemps</span>
+    </div>
+  </div>
+
+  <!-- ============ SPORT ============ -->
+  <details class="cat">
+    <summary><span class="ico">🏋️</span><span>Sport<small>Course, muscu, genou, performances</small></span><span class="arw">›</span></summary>
+    <div class="body">
+
+      <details class="sub" open>
+        <summary>Performances (les chiffres)</summary>
+        <div class="in">
+          <table>
+            <tr><th>Épreuve</th><th>Chiffre</th><th>Note</th></tr>
+            <tr><td>400 m</td><td class="num">1:29</td><td>record, Strava 2ᵉ perf 2026</td></tr>
+            <tr><td>8 × 400 m</td><td class="num">22:54</td><td>moyenne 2:01, 5:03/km</td></tr>
+            <tr><td>10 km</td><td class="num">1:06</td><td>record, 6:36/km</td></tr>
+            <tr><td>5 km</td><td class="num">26:50</td><td>parcours vallonnée</td></tr>
+            <tr><td>Semi</td><td class="num">2h37</td><td>fait hors programme</td></tr>
+            <tr><td>Cindy (20 min)</td><td class="num">22 tours</td><td>barre instable</td></tr>
+            <tr><td>Récupération cardiaque</td><td class="num">152 → 84</td><td>45 % en 10 min, ratio 0,55</td></tr>
+            <tr><td>Tractions</td><td class="num">7-8</td><td>max strict</td></tr>
+            <tr><td>Dead hang</td><td class="num">30 s à +30 kg</td><td>2 séries, 17/12</td></tr>
+          </table>
+          <p class="dim">Objectifs : 10 km sous 1h03, semi sous 2h30, 5 km sous 25 min, 15 tractions, 25 tours à Cindy.</p>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>Les séances (PDF)</summary>
+        <div class="in">
+          <a class="l" href="pdfs/semaine-sport.pdf"><b>Semaine sport</b><small>Course + muscu, jour par jour</small></a>
+          <a class="l" href="pdfs/semaine-detaillee.pdf"><b>Semaine détaillée</b><small>Chaque exercice, séries et répétitions</small></a>
+          <a class="l" href="pdfs/programme-complet.pdf"><b>Programme complet</b><small>Le PDF maître</small></a>
+          <a class="l" href="pdfs/seances-jambes.pdf"><b>Séances jambes</b><small>Toutes, réunies</small></a>
+          <a class="l" href="pdfs/winter-arc.pdf"><b>Winter Arc</b><small>Phases 1 et 2, tests du 1er mars, alimentation</small></a>
+          <a class="l" href="pdfs/tendons.pdf"><b>Ligaments et tendons</b><small>Genou, cheville, excentriques</small></a>
+          <a class="l" href="pdfs/mobilite-posture.pdf"><b>Mobilité et posture, 10 min</b><small>Tous les jours</small></a>
+          <a class="l" href="pdfs/omoplates.pdf"><b>Omoplates, 5 min</b><small>Tous les jours au mur</small></a>
+          <a class="l" href="pdfs/cou.pdf"><b>Séance cou</b><small>Isométriques, progression</small></a>
+          <a class="l" href="pdfs/lundi-course-genou.pdf"><b>Lundi course + genou</b><small>Foulée, renfo, tests</small></a>
+          <a class="l" href="pdfs/plan-1-mois-carnet.pdf"><b>Plan 1 mois, carnet</b><small>26 jours, une page par séance</small></a>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>Genou : ce qui est interdit 2 semaines</summary>
+        <div class="in">
+          <p><span class="no">Interdit</span> : courir, squat lourd, réception de saut, pistol squat, descentes.</p>
+          <p><span class="ok">Autorisé</span> : pecs/triceps/épaules un jour, dos/biceps le lendemain, une journée de repos par semaine.</p>
+          <p>Reprise : marche 20 min, puis footing 10 min en terrain plat, puis 20 min, puis 30 min. Un seul test par semaine.</p>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>Les règles qui tiennent tout</summary>
+        <div class="in">
+          <ul>
+            <li>Jamais deux séances dures d'affilée.</li>
+            <li>Sport avant 20h, jamais après.</li>
+            <li>Jamais de sprint à jeun.</li>
+            <li>Étirements seulement à chaud.</li>
+            <li>Une séance sautée ne se rattrape pas le lendemain.</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
+  <!-- ============ ARGENT ============ -->
+  <details class="cat">
+    <summary><span class="ico">💰</span><span>Argent<small>Business, démarches, Vinted, trading</small></span><span class="arw">›</span></summary>
+    <div class="body">
+
+      <details class="sub" open>
+        <summary>Les business, par rentabilité</summary>
+        <div class="in">
+          <table>
+            <tr><th>Business</th><th>Verdict</th></tr>
+            <tr><td>Sites web artisans</td><td><span class="ok">Le moteur</span>, 600 € + 40 €/mois</td></tr>
+            <tr><td>Revente Vinted</td><td><span class="ok">Le carburant</span>, cash en 7 jours</td></tr>
+            <tr><td>Chantier Gagnant (BOAMP)</td><td>39,99 €/mois, 6 à 9 mois</td></tr>
+            <tr><td>Applis web vendues à des pros</td><td>300 à 500 € par client</td></tr>
+            <tr><td>Sites de contenu</td><td>150 € ou 20 €/mois, du volume</td></tr>
+            <tr><td>Dropshipping</td><td><span class="no">Pas à 0 €</span> (300-1000 € de pub)</td></tr>
+            <tr><td>Print on demand</td><td><span class="no">Mort sans audience</span></td></tr>
+            <tr><td>Cartes Pokémon</td><td>Placement, pas revenu</td></tr>
+            <tr><td>AdSense, PDF à 18 €</td><td><span class="no">Non</span></td></tr>
+          </table>
+          <a class="l" href="pdfs/plan-business-2027.pdf"><b>Le plan 30 jours</b><small>Tous les business, le calendrier semaine par semaine</small></a>
+          <a class="l" href="pdfs/plan-beton.pdf"><b>Le plan béton</b><small>Journée type, 1h de business par jour</small></a>
+          <a class="l" href="pdfs/kit-vente.pdf"><b>Kit de vente artisans</b><small>Le message, le pitch, les objections</small></a>
+        </div>
+      </details>
+
+      <details class="sub" open>
+        <summary>Nom de domaine : comment faire (10 min)</summary>
+        <div class="in">
+          <ol>
+            <li>Choisir le nom : court, sans tiret, en .fr ou .com (ex. chantiergagnant.fr).</li>
+            <li>Acheter chez <b>OVH</b>, <b>Namecheap</b> ou <b>Cloudflare</b> : 10 à 15 € par an, renouvellement à vie.</li>
+            <li>Le .fr demande une adresse en France. Le .com, rien.</li>
+            <li>Dans la zone DNS, pointer vers l'hébergeur (pour GitHub Pages : 4 enregistrements A et un fichier CNAME).</li>
+            <li>Le site en lui-même peut rester gratuit : GitHub Pages, Netlify.</li>
+          </ol>
+          <p class="dim">Piège : le domaine ne fait pas vendre, le bouche-à-oreille si. Ne l'achète qu'une fois le premier client signé.</p>
+        </div>
+      </details>
+
+      <details class="sub" open>
+        <summary>Auto-entrepreneur : comment faire (30 min)</summary>
+        <div class="in">
+          <ol>
+            <li>Aller sur <b>autoentrepreneur.urssaf.fr</b> (ou procedures.inpi.fr pour le guichet unique). Gratuit.</li>
+            <li>Créer le compte, choisir l'activité : <b>prestation de services</b> (création de sites web = BIC services).</li>
+            <li>Indiquer l'adresse, le nom du micro-entreprise (et votre nom, pas un nom de marque).</li>
+            <li>Choisir le régime au micro-social (versement libératoire : 1 % du CA possible selon revenu).</li>
+            <li>Vous recevez un SIRET en 7 à 15 jours. Une fois le SIRET : vous facturez.</li>
+          </ol>
+          <p>Taux 2026 : <span class="k">12,3 %</span> pour la vente de marchandises, <span class="k">21,2 %</span> pour les prestations de services. Sur un site à 600 €, ça fait environ 127 € de cotisations, donc 473 € nets.</p>
+          <p class="dim">Ne pas payer un site pour créer son SIRET. C'est gratuit.</p>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>Encaisser : Stripe et facture</summary>
+        <div class="in">
+          <ul>
+            <li><b>Stripe</b> : compte gratuit, vérification d'identité, puis « lien de paiement » : un lien, zéro intégration. Commission 1,5 % + 0,25 € sur les cartes européennes.</li>
+            <li><b>Facture</b> : numéro, date, identité et SIRET du vendeur et du client, description, montant HT, TVA (franchise en base pour le micro : mention « TVA non applicable, art. 293 B du CGI »), délai de paiement.</li>
+            <li><b>Acompte</b> : 30 à 50 % à la signature, le solde à la livraison. Jamais de site livré sans paiement.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>Vinted (le cash rapide)</summary>
+        <div class="in">
+          <p>Acheter à <span class="k">30 % maximum</span> du prix de revente. Porter payé par l'acheteur, étiquette QR code au relais, aucune imprimante.</p>
+          <a class="l" href="pdfs/plan-vinted.pdf"><b>Le plan Vinted</b><small>Frais, envoi sans imprimante, niches, sourcing, annonce</small></a>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>Trading et crypto</summary>
+        <div class="in">
+          <a class="l" href="trading.html"><b>Trading et fisc 2026</b><small>Simulateurs gratuits, 31,4 %, les pièges du fisc</small></a>
+          <a class="l" href="crypto.html"><b>Crypto</b><small>eToro démo, CoinGecko, Bitpanda, Kraken, apprendre gratuitement</small></a>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
+  <!-- ============ GLOW UP ============ -->
+  <details class="cat">
+    <summary><span class="ico">✨</span><span>Glow up<small>Peau, cheveux, coupe, cernes</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <details class="sub" open>
+        <summary>La routine en 3 minutes</summary>
+        <div class="in">
+          <p><b>Matin</b> : eau glacée 30 s, nettoyant doux, hydratant, SPF50 si tu sors.</p>
+          <p><b>Soir</b> : nettoyant doux, hydratant. Une fois par semaine : argile verte sur la zone T.</p>
+          <p><b>Cheveux</b> : 30 ml jojoba + 8 gouttes de romarin + 3 de menthe poivrée, 3 fois par semaine, massage 5 min. Dermaroller 0,5 mm une fois par semaine, désinfecté.</p>
+          <p><b>Cernes</b> : ils sont en creux. Aucune crème ne remplit un creux : sommeil, moins de sel, eau froide, anticerne à 10 €, sinon acide hyaluronique 300-400 €.</p>
+        </div>
+      </details>
+      <details class="sub">
+        <summary>La coupe, la consigne exacte</summary>
+        <div class="in">
+          <p>« Aux ciseaux sur les côtés, je veux garder deux à trois centimètres, pas de sabot court, nuque dégradée aux ciseaux, six à huit centimètres sur le dessus avec de la texture, et le front dégagé. »</p>
+          <p>Entretien toutes les 5-6 semaines. Aux tempes, demander « laisse deux à trois centimètres sans dégrader ». Demander à « casser l'épi ».</p>
+          <a class="l" href="pdfs/glow-up.pdf"><b>Glow up, 30 jours</b><small>Le programme complet</small></a>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- ============ MENTAL ============ -->
+  <details class="cat">
+    <summary><span class="ico">🧠</span><span>Mental et habitudes<small>Journée type, déclencheurs, journal</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <details class="sub" open>
+        <summary>La journée type</summary>
+        <div class="in">
+          <ul>
+            <li><b>6h15</b> lever (7h30 le week-end)</li>
+            <li><b>6h20</b> eau glacée, deux verres d'eau</li>
+            <li><b>6h30</b> mobilité 10 min</li>
+            <li><b>6h45</b> stomach vacuum, 3 × 20 s à jeun</li>
+            <li><b>7h</b> déjeuner, 30-40 g de protéines</li>
+            <li><b>7h30</b> une heure de business</li>
+            <li><b>13h30</b> sieste 90 min max</li>
+            <li><b>15h</b> mouvement chinois 15 min</li>
+            <li><b>20h</b> dernier repas</li>
+            <li><b>21h30</b> écran coupé</li>
+            <li><b>22h30</b> au lit</li>
+          </ul>
+        </div>
+      </details>
+      <details class="sub">
+        <summary>Les 16 habitudes déclenchées</summary>
+        <div class="in">
+          <p>Quand je passe une porte : nuque droite, j'expire. Quand je m'assois : pieds à plat, genoux à 90°. Assis depuis 20 min : je me lève 30 s. Je sors du lit : le lit est fait. Je me brosse les dents : gratte-langue avant. Il est 22h : je pose le téléphone. Je monte dans le lit : 5 cycles de respiration 4-6.</p>
+          <a class="l" href="pdfs/habitudes.pdf"><b>Les 16 en détail</b><small>Le PDF</small></a>
+        </div>
+      </details>
+      <details class="sub">
+        <summary>Journal de rêve (et rêve lucide)</summary>
+        <div class="in">
+          <p><b>Chaque soir, trois lignes</b> : un mot pour la journée, trois choses qui étaient bien (jamais de négatif), les personnes vues.</p>
+          <p><b>Au réveil, avant de bouger</b> : tu écris l'image, même décousue.</p>
+          <p><b>Pour la lucidité</b> : relire les rêves le dimanche, se demander 5 fois par jour « je rêve ou je suis éveillé ? », compter ses doigts, dire le soir « cette nuit, je vais remarquer que je rêve ».</p>
+          <a class="l" href="pdfs/journal-30-jours.pdf"><b>Journal, 30 jours</b><small>Une page par jour</small></a>
+          <a class="l" href="pdfs/meditation.pdf"><b>Méditation</b><small>3 min pour repartir, 10 min le soir</small></a>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- ============ PARIS ============ -->
+  <details class="cat">
+    <summary><span class="ico">🎲</span><span>Paris sportifs<small>Les chiffres, les règles, la grille</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <details class="sub" open>
+        <summary>Ce que disent les chiffres</summary>
+        <div class="in">
+          <ul>
+            <li>Taux de retour en France : <span class="k">85 %</span> plafonné par l'ANJ, 84,67 % en 2025.</li>
+            <li>Seuls <span class="k">3 à 5 %</span> des parieurs sont rentables sur la durée.</li>
+            <li>Marge Betclic : 5,9 % sur le NBA, 6 à 8 % sur le foot, 10 % sur un 1X2 de gros favori.</li>
+            <li>Combiné : 2 matchs = 12,4 % de marge, 4 = 26,2 %, 8 = 59,4 %.</li>
+            <li>Il faut <span class="k">200 à 500 paris</span> pour distinguer la chance du talent.</li>
+          </ul>
+          <a class="l" href="pdfs/rapport-paris.pdf"><b>Le rapport complet</b><small>Marge, TRJ, valeur de clôture, variance</small></a>
+          <a class="l" href="grille.html"><b>La grille des 10 points</b><small>La méthode d'analyse, dans l'ordre</small></a>
+        </div>
+      </details>
+      <details class="sub">
+        <summary>Mes règles</summary>
+        <div class="in">
+          <ul>
+            <li>Pari simple uniquement, jamais de combiné pour gagner.</li>
+            <li>Marché à deux issues (NBA, tennis) plutôt que 1X2.</li>
+            <li>Jamais plus que ce que je peux perdre.</li>
+            <li>Une séance perdue ne se rattrape pas par une mise plus grosse.</li>
+            <li>Le seul pari à espérance positive : ne pas parier.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- ============ CODE ============ -->
+  <details class="cat">
+    <summary><span class="ico">🚗</span><span>Code de la route<small>L'appli, le plan 9 jours</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <a class="l" href="https://jojo2a.github.io/code-permis/"><b>L'appli d'entraînement</b><small>62 questions, examen blanc 40, panneaux illustrés</small></a>
+      <a class="l" href="pdfs/plan-code.pdf"><b>Plan 9 jours</b><small>Thèmes, règles, liens de cours</small></a>
+    </div>
+  </details>
+
+  <!-- ============ A COTE ============ -->
+  <details class="cat">
+    <summary><span class="ico">🧩</span><span>À côté<small>Muscu, musique, jeu, listes</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <a class="l" href="https://jojo2a.github.io/suivi-muscu/"><b>Suivi muscu</b><small>Poids, séances, alimentation</small></a>
+      <a class="l" href="https://jojo2a.github.io/musique/"><b>Musique</b><small>Playlists rock et groupes corses</small></a>
+      <a class="l" href="https://jojo2a.github.io/harpon/"><b>Harpon</b><small>Le jeu de chasse</small></a>
+      <a class="l" href="liste-chinoise.html"><b>La liste chinoise</b><small>39 items, cases à cocher</small></a>
+      <a class="l" href="pdfs/438-choses.pdf"><b>438 choses à faire</b><small>10 catégories</small></a>
+      <a class="l" href="pdfs/groupes-musique.pdf"><b>28 groupes</b><small>Pays et styles</small></a>
+      <a class="l" href="tout.html"><b>La page TOUT</b><small>Version texte, avec le récap de ce que je sais de toi</small></a>
+      <a class="l" href="tableau.html"><b>Le tableau de bord</b><small>Version précédente, classée</small></a>
+    </div>
+  </details>
+
+  <p class="foot">
+    Mis à jour le 22 décembre 2026 · dis-moi quoi changer, je le fais.<br>
+    <span class="dim">Aucun conseil en investissement, aucun pari n'est sûr.</span>
+  </p>
+
 </div>
-
-<h2>Sport et corps</h2>
-<div class="card">
-  <a class="item" href="pdfs/journal-30-jours.pdf"><span><b>Journal — 30 jours</b><small>une page par jour à remplir</small></span><span class="tag">nouveau</span></a>
-  <a class="item" href="pdfs/mobilite-posture.pdf"><span><b>Mobilité et posture — 10 min</b><small>tous les jours, sans matériel</small></span><span class="tag">nouveau</span></a>
-  <a class="item" href="pdfs/winter-arc.pdf"><span><b>Winter Arc</b><small>9 novembre au 31 mars</small></span><span class="tag">nouveau</span></a>
-  <a class="item" href="pdfs/semaine-detaillee.pdf"><span><b>Semaine détaillée</b><small>chaque exercice, séries et reps</small></span></a>
-  <a class="item" href="pdfs/semaine-coup-doeil.pdf"><span><b>Semaine en un coup d'œil</b><small>juste les titres</small></span></a>
-  <a class="item" href="pdfs/plan-1-mois-carnet.pdf"><span><b>Plan 1 mois — carnet</b><small>26 jours, format une page</small></span></a>
-  <a class="item" href="pdfs/programme-complet.pdf"><span><b>Programme complet</b><small>le PDF maître</small></span></a>
-  <a class="item" href="pdfs/lundi-course-genou.pdf"><span><b>Lundi course + genou</b><small>foulée, renfo, tests</small></span></a>
-  <a class="item" href="pdfs/cou.pdf"><span><b>Séance cou</b><small>isométriques et progression</small></span></a>
-  <a class="item" href="pdfs/omoplates.pdf"><span><b>Omoplates — tous les jours</b><small>5 minutes</small></span></a>
-  <a class="item" href="pdfs/tendons.pdf"><span><b>Ligaments et tendons</b><small>genou, cheville</small></span></a>
-  <a class="item" href="pdfs/suivi.pdf"><span><b>Suivi des perfs</b><small>400 m, 10 km, Cindy</small></span></a>
-</div>
-
-<h2>Méditation et présence</h2>
-<div class="card">
-  <a class="item" href="pdfs/meditation.pdf"><span><b>Méditation et présence</b><small>3 min pour repartir, 10 min le soir, la règle de la journée</small></span><span class="tag">nouveau</span></a>
-  <a class="item" href="pdfs/mobilite-posture.pdf"><span><b>Mobilité et posture</b><small>la séance de 10 minutes</small></span></a>
-</div>
-
-<h2>Habitudes et organisation</h2>
-<div class="card">
-  <a class="item" href="pdfs/plan-beton.pdf"><span><b>Le plan béton</b><small>business 1h/jour, journée type, habitudes, journal de rêve</small></span><span class="tag">nouveau</span></a>
-  <a class="item" href="pdfs/habitudes.pdf"><span><b>16 habitudes déclenchées</b><small>quand je vois ça, je fais ça</small></span></a>
-  <a class="item" href="pdfs/438-choses.pdf"><span><b>438 choses à faire</b><small>10 catégories, 52 sous-catégories</small></span></a>
-</div>
-
-<h2>Code de la route</h2>
-<div class="card">
-  <a class="item" href="pdfs/plan-code.pdf"><span><b>Plan 9 jours</b><small>thèmes, règles, liens de cours</small></span></a>
-  <a class="item" href="https://jojo2a.github.io/code-permis/"><span><b>L'appli d'entraînement</b><small>examen blanc 40 questions</small></span><span class="tag b">appli</span></a>
-</div>
-
-<h2>Business</h2>
-<div class="card">
-  <a class="item" href="pdfs/dossier-business.pdf"><span><b>Le dossier complet</b><small>toutes les idées, tous les chiffres</small></span></a>
-  <a class="item" href="pdfs/kit-vente.pdf"><span><b>Kit de vente artisans</b><small>message, pitch, objections</small></span></a>
-</div>
-
-<h2>Look</h2>
-<div class="card">
-  <a class="item" href="pdfs/glow-up.pdf"><span><b>Glow up — 30 jours</b><small>peau, cheveux, cernes</small></span></a>
-  <a class="item" href="pdfs/groupes-musique.pdf"><span><b>28 groupes de musique</b><small>pays et styles</small></span></a>
-</div>
-
-<h2>Mes mini-objectifs</h2>
-<div class="card" style="padding:4px 14px" id="obj"></div>
-
-<h2>Ce qu'il ne faut pas faire</h2>
-<div class="card" style="padding:14px">
-  <ul>
-    <li>Acheter un domaine avant d'avoir un site.</li>
-    <li>Créer une entreprise avant d'avoir un client.</li>
-    <li>Faire un logo avant d'avoir un devis.</li>
-    <li>Payer une formation pour ce qui s'apprend en appelant trois personnes.</li>
-    <li>Changer d'idée tous les huit jours.</li>
-    <li>Compter sur un business qui tourne sans toi.</li>
-    <li>Mettre 40 kg sur ton cou.</li>
-    <li>Élastique de 50 kg à la cheville.</li>
-    <li>Étirer à froid.</li>
-    <li>Douze tacos par semaine si tu veux une peau nette.</li>
-    <li>Croire qu'un lien envoyé vaut un appel passé.</li>
-  </ul>
-</div>
-
-<div class="foot">Tes données et tes fichiers restent à toi.<br>Si un lien ne marche pas, dis-le-moi.</div>
-
-<script>
-const OBJ=[
- "Réserver l'examen du code sur rdvpermis",
- "Faire 3 examens blancs et noter les scores",
- "Aller chez le coiffeur avec la photo",
- "Appeler un premier artisan",
- "Créer le compte Stripe",
- "Créer la micro-entreprise",
- "Démarrer le Winter Arc le 9 novembre",
- "Démarrer le journal le 9 novembre",
- "Mobilité 10 minutes aujourd'hui",
- "Peser et mesurer le tour de taille",
- "Une semaine sans téléphone après 20h en février",
- "21 km seul sans musique en mars",
- "Trois minutes de méditation aujourd'hui",
- "Dix minutes de méditation le soir"
-];
-const K='miniobjets_v1';
-const st=JSON.parse(localStorage.getItem(K)||'{}');
-document.getElementById('obj').innerHTML=OBJ.map((t,i)=>
- `<label class="check ${st[i]?'done':''}"><input type="checkbox" ${st[i]?'checked':''} onchange="tog(${i})"><span>${t}</span></label>`).join('');
-function tog(i){ st[i]=!st[i]; localStorage.setItem(K,JSON.stringify(st));
- document.querySelectorAll('#obj .check')[i].classList.toggle('done',!!st[i]); }
-</script>
 </body>
 </html>
