@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NOM}} — mon tableau</title>
+<style>
+  :root{--bg:#080b14;--card:#111828;--card2:#0d1422;--line:#1c2438;--txt:#e9eefb;--dim:#8794b5;--acc:#5ec8f5;--gold:#f0c46a}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#16203a 0%,var(--bg) 55%);color:var(--txt);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:22px 15px 70px}
+  .wrap{max-width:720px;margin:0 auto}
+  .name{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:0;text-align:center}
+  .who{text-align:center;color:var(--dim);font-size:13px;margin:4px 0 20px}
+  .hub{background:linear-gradient(160deg,#162442,#0e1526);border:1px solid #26324f;border-radius:22px;padding:20px 18px;text-align:center;margin-bottom:18px}
+  .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
+  .goal{font-size:26px;font-weight:800;margin:8px 0 4px;color:var(--gold)}
+  .sub{color:var(--dim);font-size:13px}
+  details.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 11px;overflow:hidden}
+  details.cat>summary{cursor:pointer;list-style:none;padding:16px 18px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px}
+  details.cat>summary::-webkit-details-marker{display:none}
+  details.cat>summary .arw{margin-left:auto;color:var(--dim);font-size:13px;transition:transform .2s}
+  details.cat[open]>summary .arw{transform:rotate(90deg)}
+  details.cat>summary small{display:block;font-weight:400;font-size:12px;color:var(--dim);margin-top:2px}
+  .body{padding:0 14px 14px}
+  .in{padding:4px 14px 14px;font-size:14px}
+  a.l{display:block;background:#0c1322;border:1px solid #1e2940;border-radius:11px;padding:11px 13px;margin:0 0 7px;text-decoration:none;color:inherit}
+  a.l b{display:block;font-size:14px}
+  a.l small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+  ul{margin:6px 0 8px;padding-left:19px}li{margin:0 0 5px}
+  p{margin:0 0 9px}.dim{color:var(--dim);font-size:12.5px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
+  td,th{padding:7px 6px;border-bottom:1px solid #1b2437;text-align:left}
+  th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .foot{text-align:center;color:var(--dim);font-size:12px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1 class="name">{{NOM}}</h1>
+  <p class="who">{{METIER}} · {{VILLE}} · {{TEL}}</p>
+
+  <div class="hub">
+    <div class="lbl">Objectif du mois</div>
+    <div class="goal">{{OBJECTIF}}</div>
+    <div class="sub">{{SOUS_OBJECTIF}}</div>
+  </div>
+
+  <details class="cat">
+    <summary><span>📞</span><span>Mes demandes en cours<small>Qui a appelé, ce qu'il faut faire</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <div class="in">
+        <table>
+          <tr><th>Date</th><th>Client</th><th>Demande</th><th>Suite</th></tr>
+          <tr><td>{{DATE}}</td><td>{{CLIENT}}</td><td>{{DEMANDE}}</td><td>{{SUITE}}</td></tr>
+        </table>
+        <p class="dim">À remplir au fil de l'eau. Une ligne par demande, jamais plus.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="cat">
+    <summary><span>📋</span><span>Mes devis<small>Montant, date d'envoi, réponse</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <div class="in">
+        <table>
+          <tr><th>Date</th><th>Client</th><th>Prestation</th><th>Montant</th><th>Réponse</th></tr>
+          <tr><td>{{DATE}}</td><td>{{CLIENT}}</td><td>{{PRESTATION}}</td><td>{{MONTANT}}</td><td>{{REPONSE}}</td></tr>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="cat">
+    <summary><span>🖼️</span><span>Mes photos et réalisations<small>Avant / après, chantiers terminés</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <div class="in">
+        <p>{{A_REMPLIR}}</p>
+        <a class="l" href="#"><b>Dossier photos</b><small>Lien vers le dossier partagé</small></a>
+      </div>
+    </div>
+  </details>
+
+  <details class="cat">
+    <summary><span>🔗</span><span>Mes liens utiles<small>Sites, annuaires, organismes</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <div class="in">
+        <a class="l" href="#"><b>{{LIEN_1}}</b><small>{{DESCRIPTION_1}}</small></a>
+        <a class="l" href="#"><b>{{LIEN_2}}</b><small>{{DESCRIPTION_2}}</small></a>
+      </div>
+    </div>
+  </details>
+
+  <details class="cat">
+    <summary><span>📓</span><span>Journal<small>Ce qui s'est passé, jour par jour</small></span><span class="arw">›</span></summary>
+    <div class="body">
+      <div class="in">
+        <p><b>{{DATE}}</b> : {{NOTE}}</p>
+      </div>
+    </div>
+  </details>
+
+  <p class="foot">Tableau préparé pour {{NOM}} · {{ANNEE}}</p>
+</div>
+</body>
+</html>
